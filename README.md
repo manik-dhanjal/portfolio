@@ -35,6 +35,36 @@ I've set up the site using Cloudflare for hosting. Deploy the site to Cloudflare
 npm run deploy
 ```
 
+### Netlify
+
+There's also a fully static build for Netlify. It renders every page to HTML, so no server is needed:
+
+```bash
+npm run build:netlify   # writes the site to build/netlify
+```
+
+`netlify.toml` already points Netlify at that command and folder. On Netlify the theme is saved in the browser instead of a cookie, and the contact form goes to Netlify Forms (turn on form detection for the project, then set up email notifications under Forms).
+
+## Writing a life post
+
+The life page (`/life`) is where I post about things outside work. Each post is one MDX file:
+
+1. Add `app/routes/life.<your-slug>.mdx` (the slug becomes the URL, so use lowercase words and dashes, no dots).
+2. Start it with frontmatter:
+
+   ```md
+   ---
+   title: A weekend in the hills
+   abstract: One or two lines that show up on the list page.
+   date: '2026-12-08'
+   banner: /static/life/hills.jpg
+   featured: true
+   ---
+   ```
+
+   `banner` is optional. Put the photo in `public/static/life/` along with a tiny blurred copy named `hills-placeholder.jpg`. `featured: true` pins the post as the big card on the list page, otherwise the newest post is shown there.
+3. Write the post in Markdown below the frontmatter, then add its URL to `public/sitemap.xml`.
+
 ## Permissions
 
 I'm cool with anyone using the code or parts of the code for their own site, it is open source so people can learn from it and adapt it. However, I would encourage you to modify the theme and components it to make it your own. If you are using the site's design largely unmodified, I'd appreciate being credited as the designer of the website.

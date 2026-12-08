@@ -1,1 +1,1 @@
-export { Contact as default, meta, action } from './contact';
+export { Contact as default, meta, action, clientAction } from './contact';

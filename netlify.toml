@@ -1,0 +1,8 @@
+# Netlify serves a fully static copy of the site, built by scripts/prerender.mjs.
+# Cloudflare Pages keeps working as before with `npm run deploy`.
+[build]
+  command = "npm run build:netlify"
+  publish = "build/netlify"
+
+[build.environment]
+  NODE_VERSION = "22"

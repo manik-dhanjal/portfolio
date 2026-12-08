@@ -141,3 +141,16 @@
     opacity: 1;
   }
 }
+
+.lead {
+  margin-bottom: var(--spaceM);
+}
+
+.highlights {
+  margin: 0;
+}
+
+.highlight {
+  font-weight: var(--fontWeightMedium);
+  color: var(--textTitle);
+}

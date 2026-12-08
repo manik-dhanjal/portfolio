@@ -14,6 +14,10 @@ export const navLinks = [
     pathname: '/skills',
   },
   {
+    label: 'Life',
+    pathname: '/life',
+  },
+  {
     label: 'Contact',
     pathname: '/contact',
   },

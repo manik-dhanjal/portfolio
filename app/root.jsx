@@ -13,12 +13,13 @@ import { createCookieSessionStorage, json } from '@remix-run/cloudflare';
 import { ThemeProvider, themeStyles } from '~/components/theme-provider';
 import GothamBook from '~/assets/fonts/gotham-book.woff2';
 import GothamMedium from '~/assets/fonts/gotham-medium.woff2';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Error } from '~/layouts/error';
 import { VisuallyHidden } from '~/components/visually-hidden';
 import { Navbar } from '~/layouts/navbar';
 import { Progress } from '~/components/progress';
 import config from '~/config.json';
+import { isStaticExport } from '~/utils/static-export';
 import styles from './root.module.css';
 import './reset.module.css';
 import './global.module.css';
@@ -49,7 +50,7 @@ export const links = () => [
 export const loader = async ({ request, context }) => {
   const { url } = request;
   const { pathname } = new URL(url);
-  const pathnameSliced = pathname.endsWith('/') ? pathname.slice(0, -1) : url;
+  const pathnameSliced = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   const canonicalUrl = `${config.url}${pathnameSliced}`;
 
   const { getSession, commitSession } = createCookieSessionStorage({
@@ -77,20 +78,57 @@ export const loader = async ({ request, context }) => {
   );
 };
 
+// A static deploy has no server to re-run the root loader against
+export function shouldRevalidate({ defaultShouldRevalidate }) {
+  if (isStaticExport) return false;
+  return defaultShouldRevalidate;
+}
+
+// On a static deploy the theme lives in localStorage instead of a session cookie.
+// This runs before first paint so returning visitors don't see a theme flash.
+const storedThemeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.body.dataset.theme=t}catch(e){}`;
+
 export default function App() {
   let { canonicalUrl, theme } = useLoaderData();
   const fetcher = useFetcher();
   const { state } = useNavigation();
+  const [storedTheme, setStoredTheme] = useState();
+
+  useEffect(() => {
+    if (!isStaticExport) return;
+
+    try {
+      const savedTheme = window.localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') setStoredTheme(savedTheme);
+    } catch {
+      // Storage can be blocked, the default theme is fine then
+    }
+  }, []);
+
+  if (isStaticExport && storedTheme) {
+    theme = storedTheme;
+  }
 
   if (fetcher.formData?.has('theme')) {
     theme = fetcher.formData.get('theme');
   }
 
   function toggleTheme(newTheme) {
-    fetcher.submit(
-      { theme: newTheme ? newTheme : theme === 'dark' ? 'light' : 'dark' },
-      { action: '/api/set-theme', method: 'post' }
-    );
+    const nextTheme = newTheme ? newTheme : theme === 'dark' ? 'light' : 'dark';
+
+    if (isStaticExport) {
+      setStoredTheme(nextTheme);
+
+      try {
+        window.localStorage.setItem('theme', nextTheme);
+      } catch {
+        // Storage can be blocked, the theme still changes for this visit
+      }
+
+      return;
+    }
+
+    fetcher.submit({ theme: nextTheme }, { action: '/api/set-theme', method: 'post' });
   }
 
   useEffect(() => {
@@ -117,6 +155,9 @@ export default function App() {
         <link rel="canonical" href={canonicalUrl} />
       </head>
       <body data-theme={theme}>
+        {isStaticExport && (
+          <script dangerouslySetInnerHTML={{ __html: storedThemeScript }} />
+        )}
         <ThemeProvider theme={theme} toggleTheme={toggleTheme}>
           <Progress />
           <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">

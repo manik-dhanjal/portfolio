@@ -13,9 +13,11 @@ import { useFormInput } from '~/hooks';
 import { useRef } from 'react';
 import { cssProps, msToNum, numToMs } from '~/utils/style';
 import { baseMeta } from '~/utils/meta';
+import config from '~/config.json';
 import { Form, useActionData, useNavigation } from '@remix-run/react';
 import { json } from '@remix-run/cloudflare';
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
+import { isStaticExport } from '~/utils/static-export';
 import styles from './contact.module.css';
 
 export const meta = () => {
@@ -91,6 +93,60 @@ export async function action({ context, request }) {
   );
 
   return json({ success: true });
+}
+
+// On a static deploy there is no server action, so the message goes to Netlify
+// Forms instead (the form is registered by the generated /__forms.html page).
+// Everywhere else this just hands over to the server action above.
+export async function clientAction({ request, serverAction }) {
+  if (!isStaticExport) return serverAction();
+
+  const formData = await request.formData();
+  const isBot = String(formData.get('name') || '');
+  const email = String(formData.get('email') || '');
+  const message = String(formData.get('message') || '');
+  const errors = {};
+
+  // Return without sending if a bot trips the honeypot
+  if (isBot) return { success: true };
+
+  if (!email || !EMAIL_PATTERN.test(email)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (!message) {
+    errors.message = 'Please enter a message.';
+  }
+
+  if (email.length > MAX_EMAIL_LENGTH) {
+    errors.email = `Email address must be shorter than ${MAX_EMAIL_LENGTH} characters.`;
+  }
+
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    errors.message = `Message must be shorter than ${MAX_MESSAGE_LENGTH} characters.`;
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { errors };
+  }
+
+  try {
+    const response = await fetch('/__forms.html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'form-name': 'contact', email, message }).toString(),
+    });
+
+    if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+  } catch {
+    return {
+      errors: {
+        message: `Sorry, that didn’t go through. You can email me at ${config.email} instead.`,
+      },
+    };
+  }
+
+  return { success: true };
 }
 
 export const Contact = () => {

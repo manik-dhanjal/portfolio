@@ -1,0 +1,20 @@
+---
+title: Teaching an ESP32 to talk
+abstract: I had never touched embedded hardware before this year. Now I'm trying to build my own Alexa style voice assistant that talks to an LLM, on a tiny ESP32-S3 board.
+date: '2026-12-08'
+---
+
+I had never worked with embedded hardware before this year. Then I decided to build my own Alexa style voice assistant, one that talks to an LLM instead of a fixed set of skills, and to build it on an ESP32-S3.
+
+The parts list is short:
+
+- An ESP32-S3 dev board with 16 MB of flash and 8 MB of PSRAM
+- An INMP441 MEMS microphone
+- A MAX98357A I2S amplifier and a small speaker
+- Header pins, a USB-C breakout board and a soldering iron
+
+The board came unsoldered, so step one was soldering on the header pins.
+
+The rough plan: the microphone streams audio to the board over I2S, the ESP32 sends it over WiFi to a speech to text and LLM pipeline, and the reply comes back as audio for the amplifier to play. On paper that's three arrows. In practice every one of those arrows is its own little project.
+
+It's very much a work in progress. I'll post an update once it says something smarter than static.
