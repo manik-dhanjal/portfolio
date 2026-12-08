@@ -8,30 +8,28 @@ and graphic assets behind this site humanstxt.org.
 
 _______________________________________________________________________________
 
-Software Engineer
+TEAM
 
 Manik Singh Dhanjal
-Software engineer and Solutions Architect
+Software engineer. I design, build and run everything on this site.
 
-Engineering Tools:
-Git, VsCode, Kubernetes, Docker
-
-twitter.com/hamishmw
+linkedin.com/in/manik-s-d
 github.com/manik-dhanjal
+instagram.com/manik_dhanjal
 
 _______________________________________________________________________________
 
 TECHNOLOGY
 
-Kafka
-Nestjs
-C++
-Python
-AI/ML
+Remix
 React
 Three.js
-Angular
+Framer Motion
+MDX
 
+What I build with day to day:
+Kotlin, Spring Boot, NestJS, Kafka, gRPC, MySQL, MongoDB, Redis,
+Docker Swarm, Azure, Terraform, New Relic, OpenTelemetry, Python, AI/ML
 
 _______________________________________________________________________________
 

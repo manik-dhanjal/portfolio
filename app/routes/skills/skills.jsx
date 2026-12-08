@@ -50,11 +50,31 @@ export const Skills = () => {
                   </ListItem>
                   <ListItem>
                     I know my way around a few programming languages, but I primarily use{' '}
-                    <Link href="https://www.typescriptlang.org/">TypeScript</Link>,
-                    <Link href="https://deno.land/">Python</Link>,{' '}
-                    <Link href="https://golang.org/">GoLang</Link>,{' '}
-                    <Link href="https://www.java.com/">Java</Link> and{' '}
+                    <Link href="https://kotlinlang.org/">Kotlin</Link>,{' '}
+                    <Link href="https://www.typescriptlang.org/">TypeScript</Link>,{' '}
+                    <Link href="https://www.java.com/">Java</Link>,{' '}
+                    <Link href="https://www.python.org/">Python</Link>,{' '}
+                    <Link href="https://golang.org/">GoLang</Link> and{' '}
                     <Link href="https://isocpp.org/">C++</Link>
+                  </ListItem>
+                  <ListItem>
+                    These days most of my services are{' '}
+                    <Link href="https://spring.io/projects/spring-boot">Spring Boot</Link>{' '}
+                    and <Link href="https://nestjs.com/">NestJS</Link>, talking over REST
+                    and <Link href="https://grpc.io/">gRPC</Link>, running on Docker Swarm
+                    on <Link href="https://azure.microsoft.com/">Azure</Link> that I
+                    provision with <Link href="https://www.terraform.io/">Terraform</Link>
+                    . For payments I use <Link href="https://stripe.com/">Stripe</Link>,
+                    with idempotency keys and Redis locks so nobody ever gets charged
+                    twice.
+                  </ListItem>
+                  <ListItem>
+                    I care a lot about knowing what’s happening in production. I use{' '}
+                    <Link href="https://newrelic.com/">New Relic</Link>,{' '}
+                    <Link href="https://opentelemetry.io/">OpenTelemetry</Link> and{' '}
+                    <Link href="https://www.datadoghq.com/">Datadog</Link> for tracing,
+                    dashboards and alerts, and structured logs with correlation IDs so I
+                    can follow a single request across services.
                   </ListItem>
                   <ListItem>
                     I use <Link href="https://nestjs.com/">NestJS</Link> (built on top of{' '}

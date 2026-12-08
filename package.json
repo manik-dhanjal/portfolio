@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "remix vite:build",
+    "build:netlify": "VITE_STATIC_EXPORT=true remix vite:build && node --conditions=worker ./scripts/prerender.mjs",
     "dev": "node ./scripts/dev.cjs && remix vite:dev",
     "start": "wrangler pages dev ./build/client",
     "postinstall": "node ./scripts/draco.cjs",

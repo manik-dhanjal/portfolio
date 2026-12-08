@@ -35,4 +35,16 @@
     <loc>https://manikdhanjal.com/articles/modern-styling-in-react</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://manikdhanjal.com/life/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://manikdhanjal.com/life/life-outside-the-terminal</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://manikdhanjal.com/life/teaching-an-esp32-to-talk</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
